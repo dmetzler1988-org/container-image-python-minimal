@@ -71,7 +71,7 @@ jobs:
 
       - name: Resolve newest Python patch per line
         id: python
-        uses: dmetzler1988-org/container-workflows/.github/actions/upstream-latest@5ee653eb7739ed8a7759742595182c8fb9f103fa # v2.1.1
+        uses: dmetzler1988-org/container-workflows/.github/actions/upstream-latest@1d6b155129a4c931ad5b68bad1baaf2a8d6e5c0a # v2.2.0
         with:
           kind: python
           lines: ${{ steps.lines.outputs.lines }}
