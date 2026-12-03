@@ -166,7 +166,7 @@ jobs:
       contents: write
       packages: write
       id-token: write
-    uses: dmetzler1988-org/container-workflows/.github/workflows/release.yaml@5ee653eb7739ed8a7759742595182c8fb9f103fa # v2.1.1
+    uses: dmetzler1988-org/container-workflows/.github/workflows/release.yaml@1d6b155129a4c931ad5b68bad1baaf2a8d6e5c0a # v2.2.0
     with:
       image: ${{ needs.resolve.outputs.image }}
       images: ${{ needs.resolve.outputs.images }}
