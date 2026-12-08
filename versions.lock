@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "base": {
     "image": "ghcr.io/dmetzler1988-org/alpine-minimal:3.24",
     "digest": "sha256:5187c3a6cee4114bbb0f9297687f33523dc918c8fc43d95a23df85e09616c728",
@@ -7,17 +7,17 @@
   },
   "images": {
     "3.14": {
-      "upstreamVersion": "3.14.10",
+      "upstreamVersion": "3.14.11",
       "packages": {
-        "linux/amd64": "ebf076cf71c63f427a3eca4ca5b3b657f9fb8067656c3cd89c145b0ccd3337d8",
-        "linux/arm64": "ebf076cf71c63f427a3eca4ca5b3b657f9fb8067656c3cd89c145b0ccd3337d8"
+        "linux/amd64": "620356c11a043bca880d86627891c3661b8f30dc2153eed58249664a111b19e2",
+        "linux/arm64": "620356c11a043bca880d86627891c3661b8f30dc2153eed58249664a111b19e2"
       }
     },
     "3.14-dev": {
-      "upstreamVersion": "3.14.10",
+      "upstreamVersion": "3.14.11",
       "packages": {
-        "linux/amd64": "398ef1b226acf257316d86175506dd58566f73af3af559d19be3ac9d18031d03",
-        "linux/arm64": "398ef1b226acf257316d86175506dd58566f73af3af559d19be3ac9d18031d03"
+        "linux/amd64": "a4d171f8fc874ffc79acbbff9a7950fdf6318f67419c9c699c34df9dee3da78f",
+        "linux/arm64": "a4d171f8fc874ffc79acbbff9a7950fdf6318f67419c9c699c34df9dee3da78f"
       }
     },
     "3.13": {
