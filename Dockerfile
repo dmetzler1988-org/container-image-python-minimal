@@ -139,7 +139,7 @@ ARG PYTHON_VERSION
 ARG ALPINE_MINIMAL_IMAGE=unknown
 ARG ALPINE_MINIMAL_DIGEST=unknown
 
-LABEL org.opencontainers.image.title="python-minimal-dev" \
+LABEL org.opencontainers.image.title="python-dev-minimal" \
       org.opencontainers.image.description="CPython built from source on alpine-minimal, with pip, headers and a compiler for building app dependencies." \
       org.opencontainers.image.source="https://github.com/dmetzler1988-org/container-image-python-minimal" \
       org.opencontainers.image.version="${PYTHON_VERSION}" \

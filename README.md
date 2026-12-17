@@ -15,20 +15,23 @@ checked hourly and built the same hour, without waiting for Alpine's packages.
 | runtime | Python, standard library, `python` → `python3` | pip, ensurepip, compiler, headers, test suite, tkinter, IDLE |
 | dev | runtime plus pip, headers, `python3-config`, compiler and `-dev` libraries | test suite, tkinter, IDLE |
 
-## Tags
+## Packages and tags
 
-For release 1.4.2 with Python 3.14.10 and 3.13.18:
+Each variant is its own package. Inside a package, the tag picks the Python version. For release 1.4.2 with
+Python 3.14.10 and 3.13.18:
 
-| Tags | Image |
+| Package | Tags |
 |---|---|
-| `3.14.10`, `3.14`, `3`, `latest` | 3.14 runtime |
-| `3.14.10-dev`, `3.14-dev`, `3-dev` | 3.14 dev |
-| `3.13.18`, `3.13` | 3.13 runtime |
-| `3.13.18-dev`, `3.13-dev` | 3.13 dev |
-| `3.14.10-1.4.2`, `3.14.10-dev-1.4.2`, … | one specific release per image; never moves. Use it to roll back |
+| `ghcr.io/dmetzler1988-org/python-minimal` (runtime) | `3.14.10`, `3.14`, `3`, `latest`, `3.14.10-1.4.2`; `3.13.18`, `3.13`, `3.13.18-1.4.2` |
+| `ghcr.io/dmetzler1988-org/python-dev-minimal` (dev) | the same tags |
 
-The moving tags work like `latest`: a new build re-points them. Pin them by digest and let your update bot
-(Dependabot or Renovate) bump the digest.
+`<version>-<release>` (e.g. `3.14.10-1.4.2`) is one specific release; it never moves. Use it to roll back.
+The other tags work like `latest`: a new build re-points them. Pin them by digest and let your update bot
+(Dependabot or Renovate) bump the digest. Moving to a newer Python line is a tag change in the same package,
+which the update bot proposes.
+
+Up to release 1.0.1 the dev images were published in `python-minimal` with a `-dev` suffix (`3.14-dev`).
+Those tags get no more updates.
 
 The old package `ghcr.io/dmetzler1988-org/python3-minimal` (0.0.1, Alpine's `python3` package) is not
 updated anymore.
@@ -38,7 +41,7 @@ updated anymore.
 Install your app's dependencies in the dev image, copy only the result into the runtime image:
 
 ```Dockerfile
-FROM ghcr.io/dmetzler1988-org/python-minimal:3.14-dev@sha256:<digest> AS build
+FROM ghcr.io/dmetzler1988-org/python-dev-minimal:3.14@sha256:<digest> AS build
 COPY requirements.txt .
 RUN python -m venv /opt/venv && /opt/venv/bin/pip install -r requirements.txt
 
